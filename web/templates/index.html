@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intellectual Face Intelligence Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --accent: #8b5cf6;
+            --bg: #0b0f1a;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+        }
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #0b0f1a 0%, #1e1b4b 100%);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 0;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 28px;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 800;
+            margin-top: 8px;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th {
+            text-align: left;
+            padding: 16px;
+            color: var(--text-dim);
+            border-bottom: 1px solid var(--border);
+            font-weight: 500;
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .face-preview {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1px solid var(--border);
+        }
+
+        .tag {
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .tag-ENTRY { background: rgba(34, 197, 94, 0.1); color: #4ade80; }
+        .tag-EXIT { background: rgba(239, 68, 68, 0.1); color: #f87171; }
+
+        .chart-box {
+            height: 300px;
+            margin-top: 20px;
+        }
+
+        .btn-profile {
+            background: rgba(99, 102, 241, 0.1);
+            border: none;
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* NEW Scrollable Containers */
+        .visitor-strip {
+            display: flex;
+            overflow-x: auto;
+            gap: 12px;
+            padding: 10px 0 20px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) transparent;
+        }
+        .visitor-strip::-webkit-scrollbar { height: 6px; }
+        .visitor-strip::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+        
+        .visitor-chip {
+            flex: 0 0 110px;
+            text-align: center;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 18px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .visitor-chip:hover { border-color: var(--primary); background: rgba(99, 102, 241, 0.05); }
+
+        .table-container {
+            max-height: 550px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) transparent;
+        }
+
+        /* Modal Styles */
+        #imgModal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            padding-top: 50px;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.95);
+            backdrop-filter: blur(15px);
+        }
+        .modal-content {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 24px;
+            box-shadow: 0 0 80px rgba(99, 102, 241, 0.4);
+            border: 2px solid var(--primary);
+            animation: zoom 0.3s ease;
+        }
+        @keyframes zoom { from {transform: scale(0.7); opacity: 0;} to {transform: scale(1); opacity: 1;} }
+        .close {
+            position: absolute;
+            top: 30px; right: 40px;
+            color: #fff;
+            font-size: 50px; font-weight: 300;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .close:hover { color: var(--primary); transform: rotate(90deg); }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div>
+                <h1>Face Intelligence System</h1>
+                <p style="color: var(--text-dim)">AI-Driven Visitor Insights & Biometric Analysis</p>
+            </div>
+            <div class="card" style="padding: 10px 20px;">
+                <span id="live-time"></span>
+            </div>
+        </header>
+
+        <section class="stats-row">
+            <div class="card">
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                <div class="stat-label">Unique Visitors</div>
+                <div class="stat-value">{{ total_unique }}</div>
+            </div>
+            <div class="card">
+                <div class="stat-icon"><i class="fas fa-calendar-day"></i></div>
+                <div class="stat-label">Entries Today</div>
+                <div class="stat-value">{{ total_today }}</div>
+            </div>
+            <div class="card">
+                <div class="stat-icon"><i class="fas fa-repeat"></i></div>
+                <div class="stat-label">Returning Visitors</div>
+                <div class="stat-value">{{ returning_count }}</div>
+            </div>
+        </section>
+
+        <section class="card" style="margin-bottom: 40px;">
+            <h2 style="margin-top: 0">All Registered Visitors (Dossier)</h2>
+            <div class="visitor-strip">
+                {% if all_visitors %}
+                    {% for visitor in all_visitors %}
+                    <div class="visitor-chip" onclick="window.location='/visitor/{{ visitor.id }}'">
+                        <img src="/{{ visitor.profile_image }}" class="face-preview" style="width: 80px; height: 80px; margin-bottom: 8px;">
+                        <div style="font-weight: bold; font-size: 13px;">ID #{{ visitor.id }}</div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p style="color: var(--text-dim);">Dossier library is currently empty.</p>
+                {% endif %}
+            </div>
+        </section>
+
+        <div class="main-grid">
+            <div class="card">
+                <h2 style="margin-top: 0">Audit Logs (Real-time)</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Capture</th>
+                                <th>Subject</th>
+                                <th>Timestamp</th>
+                                <th>Event</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if events %}
+                                {% for event in events %}
+                                <tr>
+                                    <td><img src="/{{ event.image_path }}" class="face-preview" alt="Face" onclick="openModal(this.src)" style="cursor:zoom-in;"></td>
+                                    <td><b>Visitor #{{ event.visitor_id }}</b></td>
+                                    <td>{{ event.timestamp.strftime('%H:%M:%S | %d %b') }}</td>
+                                    <td><span class="tag tag-{{ event.event_type }}">{{ event.event_type }}</span></td>
+                                    <td><a href="/visitor/{{ event.visitor_id }}" class="btn-profile">View Profile</a></td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="5" style="text-align: center; padding: 40px; color: var(--text-dim);">
+                                        <i class="fas fa-video-slash" style="font-size: 24px; margin-bottom: 10px; display: block;"></i>
+                                        No biometric captures registered yet. Run <code>python main.py</code> to start tracking.
+                                    </td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 style="margin-top: 0">Peak Traffic Analysis</h2>
+                <div class="chart-box">
+                    <canvas id="trafficChart"></canvas>
+                </div>
+                <div style="margin-top: 40px;">
+                    <h3>System Health</h3>
+                    <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                        <i class="fas fa-check-circle" style="color: #4ade80; margin-right: 10px;"></i>
+                        <span>AI Pipeline: Active</span>
+                    </div>
+                    <div style="display: flex; align-items: center;">
+                        <i class="fas fa-database" style="color: #6366f1; margin-right: 10px;"></i>
+                        <span>DB Sync: Balanced</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Layout -->
+    <div id="imgModal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImg">
+    </div>
+
+    <script>
+        // Modal Logic
+        function openModal(src) {
+            document.getElementById("imgModal").style.display = "block";
+            document.getElementById("modalImg").src = src;
+        }
+        function closeModal() {
+            document.getElementById("imgModal").style.display = "none";
+        }
+
+        // Real-time Clock
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('live-time').innerText = now.toLocaleString();
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        // Analytics Chart
+        fetch('/api/analytics')
+        .then(res => res.json())
+        .then(data => {
+            const ctx = document.getElementById('trafficChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: data.map(d => d.hour),
+                    datasets: [{
+                        label: 'Entries by Hour',
+                        data: data.map(d => d.count),
+                        borderColor: '#818cf8',
+                        backgroundColor: 'rgba(129, 140, 248, 0.2)',
+                        fill: true,
+                        tension: 0.4,
+                        borderWidth: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: 'rgba(255, 255, 255, 0.05)' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

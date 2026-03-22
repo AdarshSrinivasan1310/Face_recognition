@@ -1,0 +1,9 @@
+ultralytics
+insightface
+onnxruntime
+opencv-python-headless
+sqlalchemy
+pillow
+numpy
+flask
+requests

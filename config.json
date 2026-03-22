@@ -1,0 +1,26 @@
+{
+  "detection": {
+    "frame_skip": 2,
+    "min_confidence": 0.5,
+    "model_path": "yolov8n.pt"
+  },
+  "recognition": {
+    "similarity_threshold": 0.6,
+    "model_name": "buffalo_l",
+    "embedding_size": 512
+  },
+  "tracking": {
+    "exit_timeout_frames": 30,
+    "tracker_type": "bytetrack.yaml",
+    "headless": true
+  },
+  "logging": {
+    "image_store_path": "logs/entries",
+    "event_log_path": "logs/events.log",
+    "db_path": "sqlite:///database/visitors.db"
+  },
+  "source": {
+    "video_path": "data/video_sample1.mp4",
+    "is_rtsp": false
+  }
+}

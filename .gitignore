@@ -1,0 +1,15 @@
+# 🚫 Virtual Environments (Standard to exclude)
+v/
+venv/
+env/
+.env
+v.zip
+
+# 🐍 Python junk
+__pycache__/
+*.pyc
+*.pyo
+
+# ⚙️ OS Junk
+.DS_Store
+Thumbs.db

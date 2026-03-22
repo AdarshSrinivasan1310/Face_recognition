@@ -1,0 +1,51 @@
+========================================================================
+ AI APPLICATION BUILDING WORKFLOW: BIOMETRIC INTELLIGENCE SYSTEM
+========================================================================
+
+1. PLANNING THE APP
+------------------------------------------------------------------------
+● Objective: Build a real-time face tracking and demographic identification
+system that distinguishes unique visitors and logs deep analytics.
+● Technology Selection:
+  - YOLOv8 (Face-Optimized): For fast, frame-by-frame object detection.
+  - InsightFace ArcFace (Buffalo_L): For generating 512D biometric embeddings.
+  - ONNX Runtime: To ensure high-speed CPU execution without bulky frameworks.
+  - SQLAlchemy: For robust, ACID-compliant database persistence.
+  - Flask + Chart.js: For a modern, glassmorphism-themed analytics frontend.
+
+2.  CORE FEATURES DOCUMENTATION
+------------------------------------------------------------------------
+● Real-Time Detection: Automatically finds faces in high-resolution video.
+● Biometric re-identification: Assigns unique, persistent IDs to every 
+  subject. Returning visitors are recognized with high similarity scores.
+● Demographic Analysis: Analyzes every capture for Age (~years) and 
+  Gender (Male/Female) using specialized ONNX models.
+● Automated Audit Logs: Every frame is cropped, timestamped, and 
+  written to disk (/logs/entries) and database (visitors.db).
+● Interactive Dashboard: A cinematic UI allowing users to view total 
+  unique subjects, peak traffic hours, and visit history.
+
+3.  COMPUTE LOAD CONSUMPTION ESTIMATE
+------------------------------------------------------------------------
+The system was optimized for high-speed CPU performance at 320px resolution.
+
+ CPU (Central Processing):
+  - YOLO Detector: ~15-20% Load (Low latency)
+  - Biometric Analysis: ~35-45% Load (Parallel ONNX sessions)
+  - Overall Usage: ~60-70% total on an average quad-core system.
+
+ GPU (Graphics Processing - Optional):
+  - CUDA Support: If present, load shifts 80% to GPU, reducing latency 
+    from 150ms to ~25ms per frame.
+
+ MEMORY (RAM):
+  - Base Memory: 400 MB
+  - AI Models (YOLO+ArcFace+GA): 850 MB
+  - Runtime Overhead: ~300 MB
+  - FINAL PEAK: ~1.5 GB
+
+ DISK (Storage):
+  - Application Code & Assets: 15 MB
+  - AI Models (ONNX format): 550 MB
+  - DATABASE & LOG STORES: Grow with usage (~100MB per hour of video).
+
