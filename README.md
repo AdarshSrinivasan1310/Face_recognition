@@ -1,4 +1,4 @@
-# 👤 Biometric Intelligence System
+#  Biometric Intelligence System
 ### AI-Driven Face Tracker & Demographic Analytics Dashboard
 
 This project is a sophisticated, real-time face tracking and unique visitor counter designed to turn raw video streams into high-fidelity biometric data.
@@ -34,7 +34,7 @@ graph TD
 
 ---
 
-## 🚀 Setup & Installation
+##  Setup & Installation
 
 ### 1. **Prerequisites**
 *   Python 3.10+
@@ -64,7 +64,7 @@ Open your browser to: **`http://localhost:5000`**
 
 ---
 
-## ⚙️ Sample `config.json`
+##  Sample `config.json`
 The system is highly configurable. You can adjust the detection threshold, tracking type, and video source here:
 
 ```json
@@ -90,14 +90,14 @@ The system is highly configurable. You can adjust the detection threshold, track
 
 ---
 
-## 🧠 AI Planning & Assumptions
+##  AI Planning & Assumptions
 *   **Multi-Model Sync**: We assume that a person’s identity remains stable within a 30-frame exit threshold.
 *   **Biometric Stability**: The system uses 512-dimensional embeddings to ensure re-identification even with lighting changes.
 *   **Resource Management**: We prioritize CPU execution by using ONNX-Quantized models for demographic analysis.
 
 ---
 
-## 📈 Sample Output
+##  Sample Output
 *   **Logs**: `logs/events.log` contains time-stamped biometric entries.
 *   **Images**: `logs/entries/` stores high-quality crops of every unique visitor.
 *   **Database**: `database/visitors.db` holds the analytics for the dashboard.
