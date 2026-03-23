@@ -1,9 +1,9 @@
-========================================================================
+
  AI APPLICATION BUILDING WORKFLOW: BIOMETRIC INTELLIGENCE SYSTEM
-========================================================================
+
 
 1. PLANNING THE APP
-------------------------------------------------------------------------
+
 ● Objective: Build a real-time face tracking and demographic identification
 system that distinguishes unique visitors and logs deep analytics.
 ● Technology Selection:
@@ -14,7 +14,7 @@ system that distinguishes unique visitors and logs deep analytics.
   - Flask + Chart.js: For a modern, glassmorphism-themed analytics frontend.
 
 2.  CORE FEATURES DOCUMENTATION
-------------------------------------------------------------------------
+
 ● Real-Time Detection: Automatically finds faces in high-resolution video.
 ● Biometric re-identification: Assigns unique, persistent IDs to every 
   subject. Returning visitors are recognized with high similarity scores.
@@ -26,7 +26,7 @@ system that distinguishes unique visitors and logs deep analytics.
   unique subjects, peak traffic hours, and visit history.
 
 3.  COMPUTE LOAD CONSUMPTION ESTIMATE
-------------------------------------------------------------------------
+
 The system was optimized for high-speed CPU performance at 320px resolution.
 
  CPU (Central Processing):
