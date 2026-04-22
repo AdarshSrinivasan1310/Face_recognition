@@ -2,10 +2,7 @@
 ### AI-Driven Face Tracker & Demographic Analytics Dashboard
 
 This project is a sophisticated, real-time face tracking and unique visitor counter designed to turn raw video streams into high-fidelity biometric data.
-
-> [!IMPORTANT]
-> This project is a part of a hackathon run by https://katomaran.com
-
+AUTHOR: ADARSH S
 ---
 
 ## 📽️ Project Demonstration (LOOM)
@@ -103,4 +100,3 @@ The system is highly configurable. You can adjust the detection threshold, track
 *   **Database**: `database/visitors.db` holds the analytics for the dashboard.
 
 ---
-**This project is a part of a hackathon run by https://katomaran.com**
